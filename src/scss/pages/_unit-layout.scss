@@ -1,0 +1,15 @@
+.unit-layout {
+    background-color: white;
+
+    &__container {
+        border-bottom: 1px solid #ddd;
+    }
+
+    &__grid {
+        padding: 2rem 0;
+        display: grid;
+        grid-template-columns: 5fr 1fr;
+        gap: 2rem;
+    }
+
+}

@@ -1,0 +1,70 @@
+@use '../abstracts/variables' as v;
+
+.footer {
+
+    padding: 6rem 0;
+    padding-bottom: 0;
+    background-color: white;
+
+    &__container {
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__info {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    &__text {
+        line-height: 2;
+        font-weight: 500;
+        color: v.$color-dark-blue;
+    }
+
+    &__img {
+        width: 15rem;
+    }
+
+    &__image {
+        height: 6rem;
+        margin-bottom: 2rem;
+    }
+
+    &__menu {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 1rem;
+    }
+
+    &__item {
+        display: flex;
+        gap: .5rem;
+
+        a {
+            color: v.$color-text;
+            text-decoration: none;
+            padding-bottom: 1px;
+            border-bottom: 1px solid currentColor;
+        }
+    }
+
+    &__rights {
+        margin-top: 2rem;
+        background-color: v.$color-dark-blue;
+        padding: 1rem 0;
+        text-align: center;
+        color: white;
+    }
+
+}

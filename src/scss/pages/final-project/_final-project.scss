@@ -1,0 +1,435 @@
+@use '../../abstracts/mixins' as m;
+@use '../../abstracts/variables' as v;
+
+.final-project {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: v.$text-primary;
+
+  &__hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-bottom: 4rem;
+    background: v.$gradient-primary;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+  }
+
+  &__hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__subtitle {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(to right, #fff, #e0e7ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: v.$color-orange;
+    background-clip: text;
+  }
+
+  &__description {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 700px;
+    margin: 0 auto 2rem;
+  }
+
+  &__badges {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    .badge {
+      padding: 0.5rem 1.5rem;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  &__section {
+    margin-bottom: 5rem;
+  }
+
+  &__section-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    background: v.$gradient-primary;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    display: inline-block;
+    width: 100%;
+  }
+
+  &__features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .feature-card {
+    padding: 2rem;
+    border-radius: 16px;
+    @include m.card-hover;
+
+    &__icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    &__title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    &__text {
+      line-height: 1.7;
+      font-size: 1.2rem;
+    }
+  }
+
+  .feature-card:nth-child(odd) {
+    background: v.$gradient-primary;
+    color: #fff;
+  }
+
+  .feature-card:nth-child(even) {
+    background-color: #fff;
+    border: 1px solid #888;
+    color: #000;
+  }
+  
+
+  &__screenshots {
+    
+    &-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    &-item {
+      overflow: hidden;
+      border-radius: 10px;
+      img {
+        transition: all .4s ease;
+      }
+
+      &:hover {
+        img {
+          transform: scale(1.1);
+        }
+      }
+
+    }
+
+  }
+
+  &__tech-stack {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .tech-category {
+    @include m.glass-effect;
+    padding: 2rem;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: v.$primary-color;
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+    }
+
+    &__title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      &::before {
+        content: '';
+        width: 4px;
+        height: 24px;
+        background: v.$gradient-primary;
+        border-radius: 2px;
+      }
+    }
+  }
+
+  .tech-list {
+    list-style: none;
+    padding: 0;
+
+    li {
+      padding: 0.75rem 0;
+      color: white;
+      border-bottom: 1px solid v.$border-color;
+      transition: all 0.3s ease;
+      padding-left: 1.5rem;
+      position: relative;
+
+      &::before {
+        content: '▹';
+        position: absolute;
+        left: 0;
+        color: v.$primary-color;
+        font-weight: bold;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        color: white;
+        padding-left: 2rem;
+      }
+    }
+  }
+
+  &__timeline {
+    position: relative;
+    padding-left: 3rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: v.$gradient-primary;
+    }
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+
+    &__marker {
+      position: absolute;
+      left: -3rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: v.$gradient-primary;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: white;
+      box-shadow: 0 0 0 4px v.$dark-bg, 0 0 0 6px v.$primary-color;
+    }
+
+    &__content {
+      @include m.glass-effect;
+      padding: 1.5rem;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateX(8px);
+        border-color: v.$primary-color;
+      }
+
+      h4 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: v.$text-primary;
+      }
+
+      p {
+        color: v.$text-secondary;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  &__learnings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .learning-card {
+    @include m.glass-effect;
+    padding: 2rem;
+    border-radius: 16px;
+    border-left: 4px solid v.$primary-color;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-left-color: v.$accent-color;
+      transform: translateX(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    &__title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    &__text {
+      color: white;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+  }
+
+  &__resources {
+    text-align: center;
+  }
+
+  &__links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 1.05rem;
+
+    &--primary {
+      background: v.$gradient-primary;
+      color: white;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+
+      &:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+      }
+    }
+
+    &--secondary {
+      @include m.glass-effect;
+      color: v.$text-primary;
+
+      &:hover {
+        border-color: v.$primary-color;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    &__icon {
+      font-size: 1.3rem;
+    }
+  }
+}  
+
+@media (max-width: 768px) {
+  .final-project {
+    padding: 1rem;
+
+    &__hero {
+      padding: 3rem 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    &__subtitle {
+      font-size: 1.8rem;
+    }
+
+    &__description {
+      font-size: 1rem;
+    }
+
+    &__section {
+      margin-bottom: 3rem;
+    }
+
+    &__section-title {
+      font-size: 1.5rem;
+    }
+
+    &__screenshots {
+      &-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+
+        &--reverse .screenshot-placeholder {
+          order: 0;
+        }
+      }
+    }
+
+    &__timeline {
+      padding-left: 2rem;
+
+      &::before {
+        left: 4px;
+      }
+    }
+
+    .timeline-item {
+      &__marker {
+        left: -2rem;
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+      }
+    }
+
+    &__links {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .project-link {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}

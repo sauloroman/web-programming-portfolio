@@ -1,0 +1,46 @@
+@use '../abstracts/variables' as v;
+
+.navigation {
+
+    &__list {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+    }
+
+    &__link:link, &__link:visited {
+        color: v.$color-dark-blue;
+        font-weight: 500;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        line-height: 0;
+        border-radius: 10rem;
+        padding: .5rem 2rem;
+        transition: all .4s ease;
+    }
+
+    &__link:hover, &__link:active, li &__link--active {
+        transform: scale(1.1);
+        height: 100%;
+        background-color: v.$color-orange;
+        color: black;
+        font-weight: bold;
+    }
+    
+    &__link--active, &__link--active &__icon {
+        font-weight: bold;
+        color: black !important;
+    }
+    
+    &__link:hover &__icon {
+        font-weight: bold;
+        color: black;
+    }
+
+    &__icon {
+        color: v.$color-light-blue;
+        font-size: 1.8rem;
+    }
+}
