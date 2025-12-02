@@ -3,8 +3,9 @@ import { UnitLayout } from '../../layout/UnitLayout'
 import unidad1 from '../../assets/img/unidad1.avif'
 import { Menu } from '../../components/Menu'
 import { Info } from './Info'
-import { Tasks, type Task } from '../../components/Tasks'
+import { Tasks } from '../../components/Tasks'
 import { openPdf } from '../../helpers/openPdf'
+import type { Task } from '../../interface/task.interface'
 
 const tasks: Task[] = [
     {
