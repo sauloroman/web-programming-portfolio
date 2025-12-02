@@ -5,9 +5,7 @@ import slice1 from '../../assets/img/1.avif'
 import slice2 from '../../assets/img/2.avif'
 import slice3 from '../../assets/img/3.avif'
 
-import 'swiper/css'
-import 'swiper/css/pagination'
-import 'swiper/css/navigation'
+import 'swiper/swiper-bundle.css'
 
 const slides = [
   {

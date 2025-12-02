@@ -1,4 +1,4 @@
-import React, { type FormEventHandler } from 'react'
+import React from 'react'
 import skills from '../../assets/img/skills.avif'
 import { ButtonContact } from '../../components'
 import { openPdf } from '../../helpers/openPdf'
